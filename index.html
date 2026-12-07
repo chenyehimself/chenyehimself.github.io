@@ -11,14 +11,77 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chenyewang.com">
   <meta property="og:image" content="https://chenyewang.com/assets/sound-sculpture-hero.jpg">
+  <meta property="og:image:width" content="1800">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="An abstract silver and blue sculpture shaped like a flowing sound wave">
+  <meta property="og:site_name" content="Chenye Wang">
+  <meta name="twitter:title" content="Chenye Wang | Music, Code, and Creative Systems">
+  <meta name="twitter:description" content="Musician, producer, and creative technologist. Founder of Lyra.">
+  <meta name="twitter:image" content="https://chenyewang.com/assets/sound-sculpture-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title>Chenye Wang | Music, Code, and Creative Systems</title>
   <link rel="icon" href="assets/cw-mark.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/sound-sculpture-hero.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/sound-sculpture-hero-1200.webp 1200w, assets/sound-sculpture-hero.webp 1800w" imagesizes="(max-width: 980px) 100vw, 640px" fetchpriority="high">
+  <link rel="canonical" href="https://chenyewang.com/">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://chenyewang.com/#person",
+      "name": "Chenye Wang",
+      "url": "https://chenyewang.com/",
+      "image": "https://chenyewang.com/assets/chenye-wang-portrait.webp",
+      "jobTitle": "Musician, producer, and creative technologist",
+      "email": "mailto:chenyewanggg14@gmail.com",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Peabody Institute of the Johns Hopkins University"
+      },
+      "knowsAbout": [
+        "Music production",
+        "Computer music",
+        "Creative coding",
+        "Audio technology",
+        "Music AI",
+        "Max",
+        "Python",
+        "Digital signal processing"
+      ],
+      "founder": {
+        "@id": "https://lyrapro.ai/#product"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/chenye-wang-6592b533b/",
+        "https://github.com/chenyehimself",
+        "https://instagram.com/chenyewanggg14",
+        "https://open.spotify.com/artist/055kxCJczXxxkUEkvU1vrM",
+        "https://music.apple.com/us/artist/chenye-wang/1783731237"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://lyrapro.ai/#product",
+      "name": "Lyra",
+      "url": "https://lyrapro.ai",
+      "description": "An AI-assisted music creation platform that keeps artists in control of every creative decision."
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://chenyewang.com/",
+      "name": "Chenye Wang",
+      "author": {
+        "@id": "https://chenyewang.com/#person"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -61,6 +124,8 @@
         </div>
 
         <figure class="hero-visual">
+          <picture>
+          <source type="image/webp" srcset="assets/sound-sculpture-hero-1200.webp 1200w, assets/sound-sculpture-hero.webp 1800w" sizes="(max-width: 980px) 100vw, 640px">
           <img
             src="assets/sound-sculpture-hero.jpg"
             alt="An abstract silver and blue sculpture shaped like a flowing sound wave"
@@ -68,6 +133,7 @@
             height="1200"
             fetchpriority="high"
           >
+          </picture>
         </figure>
       </div>
     </section>
@@ -102,6 +168,10 @@
               <div>
                 <dt>Focus</dt>
                 <dd>Artist-centered interaction, expressive control, and creative authorship.</dd>
+              </div>
+              <div>
+                <dt>So far</dt>
+                <dd>80+ song demos and 300+ melodic sketches generated during development and testing.</dd>
               </div>
             </dl>
           </article>
@@ -170,6 +240,7 @@
         <div class="inline-contact reveal">
           <p>Have a project in mind?</p>
           <a class="button button-primary" href="mailto:chenyewanggg14@gmail.com?subject=Project%20inquiry">Email me</a>
+          <a class="button button-secondary" href="assets/chenye-wang-resume.pdf" download>Download résumé</a>
           <a class="button button-secondary" href="https://www.linkedin.com/in/chenye-wang-6592b533b/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -180,17 +251,18 @@
         <div class="music-copy reveal">
           <p class="section-kicker">Music</p>
           <h2>Sound as an emotional language.</h2>
-          <p>I release and produce music under my own name, moving between hip-hop, electronic textures, and emotionally driven sound design.</p>
+          <p>I release and produce music under my own name, moving between R&B, hip-hop, electronic textures, and emotionally driven sound design.</p>
           <nav class="platform-links" aria-label="Music platforms">
             <a href="https://open.spotify.com/artist/055kxCJczXxxkUEkvU1vrM?si=AC1IBJvwRu-79Txmh1qTiw" target="_blank" rel="noopener noreferrer">Spotify <span aria-hidden="true">↗</span></a>
             <a href="https://music.apple.com/us/artist/chenye-wang/1783731237?l=zh-Hans-CN" target="_blank" rel="noopener noreferrer">Apple Music <span aria-hidden="true">↗</span></a>
             <a href="https://music.163.com/#/album?id=270277754" target="_blank" rel="noopener noreferrer">NetEase Music <span aria-hidden="true">↗</span></a>
           </nav>
+          <iframe class="spotify-embed" title="Chenye Wang on Spotify" src="https://open.spotify.com/embed/artist/055kxCJczXxxkUEkvU1vrM?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
           <p class="section-contact">Want a track, a feature, or a beat? <a href="mailto:chenyewanggg14@gmail.com?subject=Music%20collaboration">Get in touch</a></p>
         </div>
 
         <figure class="album-art reveal">
-          <img src="assets/love-whispers-cover.jpg" alt="Love Whispers album cover by Chenye Wang" width="3000" height="3000" loading="lazy">
+          <img src="assets/love-whispers-cover.webp" alt="Love Whispers album cover by Chenye Wang" width="1200" height="1200" loading="lazy" decoding="async">
           <figcaption>
             <strong>Love Whispers</strong>
             <span>Original release by Chenye Wang</span>
@@ -209,7 +281,7 @@
         <div class="about-layout reveal">
           <div class="about-copy">
             <p>I’m Chenye Wang, a musician, producer, and creative technologist. I study Computer Music at the Peabody Institute of Johns Hopkins University, where I work across music production, creative coding, audio technology, and music product design.</p>
-            <p>I release original music under my own name on Spotify, Apple Music, and NetEase Music, moving between hip-hop, electronic textures, and emotionally driven sound design. Alongside my music, I build interactive audio projects like SoundScope and Retro Lofi Player.</p>
+            <p>I release original music under my own name on Spotify, Apple Music, and NetEase Music, producing R&B and hip-hop across harmony, drums, arrangement, sound design, recording, and mixing. Alongside my music, I build interactive computer music projects, from Python DSP modules and Max patches with a self-built FM synthesizer to browser projects like SoundScope and Retro Lofi Player.</p>
             <p>I’m also the founder of Lyra, a music creation platform built on one belief: technology should expand an artist’s authorship, not replace it. As both a musician and a builder, I care about taste, detail, and the emotional texture of sound.</p>
             <img class="about-portrait" src="assets/chenye-wang-portrait.webp" alt="Portrait of Chenye Wang" width="800" height="1200" loading="lazy" decoding="async">
           </div>
@@ -230,9 +302,13 @@
               <dt>Contact</dt>
               <dd><a class="inline-link" href="mailto:chenyewanggg14@gmail.com">chenyewanggg14@gmail.com</a></dd>
             </div>
+            <div>
+              <dt>Résumé</dt>
+              <dd><a class="inline-link" href="assets/chenye-wang-resume.pdf" download>Download PDF</a></dd>
+            </div>
             <div class="short-bio">
               <dt>Short bio</dt>
-              <dd>Chenye Wang is a musician, producer, and creative technologist studying Computer Music at the Peabody Institute of Johns Hopkins University, releasing original music across hip-hop and electronic styles. Chenye is the founder of Lyra, a music creation platform that keeps artists in control of every creative decision.</dd>
+              <dd>Chenye Wang is a musician, producer, and creative technologist studying Computer Music at the Peabody Institute of Johns Hopkins University, releasing original R&B and hip-hop. Chenye’s interests include music AI, interactive computer music, and human control in generative music. Chenye is the founder of Lyra, a music creation platform that keeps artists in control of every creative decision.</dd>
             </div>
           </dl>
         </div>
@@ -255,7 +331,7 @@
           <article class="focus-item reveal">
             <h3>Audio Technology</h3>
             <p>Sound design, music production, mixing workflows, and computational approaches to audio.</p>
-            <p class="skill-line">Ableton Live, Logic Pro, Reaper, Max/MSP</p>
+            <p class="skill-line">Max, FM synthesis, Python DSP, Ableton Live, Logic Pro, Reaper</p>
           </article>
           <article class="focus-item reveal">
             <h3>AI Music Systems</h3>
@@ -277,6 +353,7 @@
         <h2>Let’s build something musical.</h2>
         <p>For music, creative technology, or AI music collaborations, I’d love to hear from you.</p>
         <a class="contact-email" href="mailto:chenyewanggg14@gmail.com">chenyewanggg14@gmail.com <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary contact-resume" href="assets/chenye-wang-resume.pdf" download>Download résumé</a>
         <nav class="social-links" aria-label="Social profiles">
           <a class="social-primary" href="https://www.linkedin.com/in/chenye-wang-6592b533b/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/chenyehimself" target="_blank" rel="noopener noreferrer">GitHub</a>
