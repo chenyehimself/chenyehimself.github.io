@@ -1249,3 +1249,181 @@ img {
   border: 0;
   border-radius: 14px;
 }
+
+/* Work layout v2: Lyra spans the full row, other projects sit in an even row below. */
+.project-featured {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "main shot"
+    "facts facts";
+  align-items: center;
+  column-gap: clamp(32px, 5vw, 64px);
+}
+
+.project-featured .project-main {
+  grid-area: main;
+  max-width: none;
+}
+
+.project-featured .project-shot {
+  grid-area: shot;
+  margin-top: 0;
+}
+
+.project-featured h3 {
+  font-size: clamp(4rem, 8vw, 7.5rem);
+}
+
+.project-featured .project-facts {
+  grid-area: facts;
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(40px, 5vw, 56px);
+}
+
+.project-music,
+.project-silver,
+.project-ink {
+  grid-column: span 4;
+  grid-row: auto;
+  min-height: 320px;
+}
+
+.project-card:not(.project-featured) h3 {
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  .project-featured {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "shot"
+      "facts";
+  }
+
+  .project-featured .project-shot {
+    margin-top: 36px;
+  }
+
+  .project-music,
+  .project-silver,
+  .project-ink {
+    grid-column: auto;
+  }
+
+  .project-ink {
+    grid-column: 1 / -1;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 680px) {
+  .project-featured .project-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .project-ink {
+    grid-column: auto;
+  }
+}
+
+.project-card:not(.project-featured) {
+  justify-content: flex-start;
+}
+
+.project-card:not(.project-featured) > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:not(.project-featured) h3 {
+  margin-top: 22px;
+}
+
+.project-card:not(.project-featured) .text-link {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 4.7vw, 5rem);
+}
+
+.hero h1 span {
+  white-space: normal;
+}
+
+@media (max-width: 980px) {
+  .hero h1 {
+    font-size: clamp(2.4rem, 8.5vw, 4.6rem);
+  }
+}
+
+/* Audit fixes */
+.lyra-bar strong {
+  white-space: nowrap;
+}
+
+.lyra-bar-short {
+  display: none;
+}
+
+@media (min-width: 981px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 72px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 4.6vw, 4.5rem);
+  }
+
+  .hero h1 span {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 980px) {
+  .album-art {
+    width: min(100%, 520px);
+  }
+}
+
+@media (max-width: 680px) {
+  .lyra-bar-long {
+    display: none;
+  }
+
+  .lyra-bar-short {
+    display: inline;
+  }
+
+  .project-card:not(.project-featured),
+  .project-ink {
+    min-height: 0;
+  }
+
+  .section-heading h2,
+  .music-copy h2,
+  .contact-inner h2 {
+    font-size: clamp(2.3rem, 11vw, 3.4rem);
+  }
+
+  .about-statement h2 {
+    font-size: clamp(2.4rem, 11.5vw, 3.6rem);
+  }
+
+  .spotify-embed {
+    height: 152px;
+  }
+}
