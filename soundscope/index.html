@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SoundScope</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+      font-family: sans-serif;
+      padding-bottom: 160px;
+    }
+    canvas {
+      display: block;
+      margin: 20px auto;
+    }
+    #welcome {
+      text-align: center;
+      padding-top: 100px;
+    }
+    #welcome h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    #welcome p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    #welcome input {
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #project-description {
+      max-width: 600px;
+      margin: 20px auto;
+      color: #333;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    #controls {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 10;
+      display: none;
+    }
+    #controls button,
+    #controls label,
+    #controls input[type="range"] {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    #source-btn {
+  position: absolute;
+  top: 20px;
+  right: 110px; 
+  z-index: 10;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+#source-btn:hover {
+  background: #333;
+}
+    #file-input {
+      display: none;
+    }
+    #upload-new,
+    #pause-play,
+    #reverb-settings-toggle,
+    #lofi-settings-toggle,
+    #home-btn {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+      margin-bottom: 10px;
+    }
+    #upload-new:hover,
+    #pause-play:hover,
+    #reverb-settings-toggle:hover,
+    #lofi-settings-toggle:hover,
+    #home-btn:hover {
+      background: #333;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      margin-bottom: 8px;
+    }
+    .switch input { display: none; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #ccc;
+      transition: .2s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      transition: .2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background: #2196F3; }
+    input:checked + .slider:before { transform: translateX(18px); }
+    #reverb-controls,
+    #lofi-controls {
+      display: none;
+      padding-left: 10px;
+      border-left: 2px solid #eee;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+    #credit {
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      font-size: 14px;
+      color: #ccc;
+      font-style: italic;
+      z-index: 5;
+      pointer-events: none;
+    }
+    #home-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 20;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="welcome">
+    <h1>🎧 SoundScope</h1>
+    <p>Upload your audio to begin.</p>
+    <input type="file" id="audio-upload" accept="audio/*" />
+    <p id="project-description">
+      This interactive web application lets you visualize and manipulate audio in real time. Upload your own audio file to explore its log-scaled frequency spectrum and waveform, and experiment with Reverb and LoFi effects to transform the sound.
+    </p>
+  </div>
+
+  <div id="controls">
+    <button id="upload-new">Upload New File</button>
+    <input type="file" id="file-input" accept="audio/*" />
+
+    <button id="pause-play">⏸️ Pause</button>
+
+    <!-- Reverb -->
+    <button id="reverb-settings-toggle">Reverb Settings</button>
+    <label class="switch">
+      <input type="checkbox" id="reverb-enable"><span class="slider"></span>
+    </label>
+    <div id="reverb-controls">
+      <label for="reverb-time">Reverb Time <span id="reverb-time-display">5.0 s</span></label>
+      <input type="range" id="reverb-time" min="0" max="10" step="0.1" value="5" />
+
+      <label for="decay-rate">Decay Rate <span id="decay-rate-display">4.0 s</span></label>
+      <input type="range" id="decay-rate" min="0" max="10" step="0.1" value="4" />
+
+      <label for="drywet">Dry/Wet Mix <span id="drywet-display">0.70</span></label>
+      <input type="range" id="drywet" min="0" max="1" step="0.01" value="0.7" />
+    </div>
+
+    <!-- LoFi -->
+    <button id="lofi-settings-toggle">LoFi Settings</button>
+    <label class="switch">
+      <input type="checkbox" id="lofi-enable"><span class="slider"></span>
+    </label>
+    <div id="lofi-controls">
+      <label for="lofi-cutoff">LoFi Cutoff <span id="lofi-cutoff-display">20000 Hz</span></label>
+      <input type="range" id="lofi-cutoff" min="20" max="20000" step="10" value="20" />
+
+      <label for="lofi-reso">Resonance <span id="lofi-reso-display">1.0 Q</span></label>
+      <input type="range" id="lofi-reso" min="0.1" max="20" step="0.1" value="1" />
+    </div>
+  </div>
+
+  <button id="home-btn">🏠 Home</button>
+  <div id="credit">Created by Chenye Wang</div>
+
+  <script src="sketch.js"></script>
+  <script>
+    const welcome = document.getElementById('welcome');
+    const controls = document.getElementById('controls');
+    const audioUpload = document.getElementById('audio-upload');
+    const homeBtn = document.getElementById('home-btn');
+    const uploadNewBtn = document.getElementById('upload-new');
+    const fileInput = document.getElementById('file-input');
+
+    audioUpload.addEventListener('change', () => {
+      handleUploadedAudio(URL.createObjectURL(audioUpload.files[0]));
+      welcome.style.display = 'none';
+      controls.style.display = 'block';
+      homeBtn.style.display = 'block';
+      uploadNewBtn.style.display = 'block';
+    });
+
+    uploadNewBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      handleUploadedAudio(URL.createObjectURL(fileInput.files[0]));
+    });
+
+    document.getElementById('reverb-settings-toggle').addEventListener('click', () => {
+      const panel = document.getElementById('reverb-controls'),
+            btn   = document.getElementById('reverb-settings-toggle');
+      if (panel.style.display === 'none') {
+        panel.style.display = 'block';
+        btn.textContent = 'Hide Reverb Settings';
+      } else {
+        panel.style.display = 'none';
+        btn.textContent = 'Reverb Settings';
+      }
+    });
+
+    document.getElementById('lofi-settings-toggle').addEventListener('click', () => {
+      const panel = document.getElementById('lofi-controls'),
+            btn   = document.getElementById('lofi-settings-toggle');
+      if (panel.style.display === 'none') {
+        panel.style.display = 'block';
+        btn.textContent = 'Hide LoFi Settings';
+      } else {
+        panel.style.display = 'none';
+        btn.textContent = 'LoFi Settings';
+      }
+    });
+
+    homeBtn.addEventListener('click', () => location.reload());
+  </script>
+  
+</body>
+</html>

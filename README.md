@@ -20,6 +20,8 @@ Role: Founder / Product Direction / System Design
 Focus: Creative direction, artist-centered interaction, expressive control, and tools that keep the creator’s taste at the center.  
 Case study: [chenyewang.com/lyra/](https://chenyewang.com/lyra/)
 
+Contact page: [chenyewang.com/contact/](https://chenyewang.com/contact/)
+
 ### Original Music
 
 Original music and production work exploring mood, texture, rhythm, and electronic sound.
