@@ -1217,3 +1217,23 @@ img {
     font-size: 12px;
   }
 }
+
+.project-shot {
+  display: block;
+  margin-top: 40px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-shot:hover {
+  transform: translateY(-3px);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
