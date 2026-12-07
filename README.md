@@ -17,7 +17,8 @@ My work focuses on how technology can expand musical authorship rather than repl
 A music creation platform shaped around taste, intent, and the feeling of staying close to every creative decision.
 
 Role: Founder / Product Direction / System Design  
-Focus: Creative direction, artist-centered interaction, expressive control, and tools that keep the creator’s taste at the center.
+Focus: Creative direction, artist-centered interaction, expressive control, and tools that keep the creator’s taste at the center.  
+Case study: [chenyewang.com/lyra/](https://chenyewang.com/lyra/)
 
 ### Original Music
 

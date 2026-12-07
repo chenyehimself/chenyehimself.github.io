@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How Chenye Wang designed and built Lyra, a music creation platform where AI results stay editable so artists keep every creative decision.">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Lyra case study | Chenye Wang">
+  <meta property="og:description" content="Music you can revise, not just regenerate: the problem, process, and results behind Lyra.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chenyewang.com/lyra/">
+  <meta property="og:image" content="https://chenyewang.com/assets/lyra-screenshot.webp">
+  <meta property="og:image:alt" content="Lyra's homepage next to a multitrack editor">
+  <meta property="og:site_name" content="Chenye Wang">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Lyra case study | Chenye Wang</title>
+  <link rel="icon" href="../assets/cw-mark.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://chenyewang.com/lyra/">
+  <link rel="stylesheet" href="../style.css?v=11">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("js-motion");
+        setTimeout(function () { if (!window.__motionReady) d.classList.remove("js-motion"); }, 2500);
+      }
+    })();
+  </script>
+  <script src="../motion.js?v=1" defer></script>
+</head>
+
+<body class="case-study">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="wordmark" href="../" aria-label="Chenye Wang, home">
+        <img class="wordmark-logo" src="../assets/cw-mark.svg" alt="" width="30" height="30">
+        <span>Chenye Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../#work">Work</a>
+        <a href="../#hire">Hire me</a>
+        <a href="../#about">About</a>
+        <a href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer">Try Lyra</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cs-hero">
+      <div class="container">
+        <a class="cs-back" href="../#lyra"><span aria-hidden="true">←</span> Back to work</a>
+        <p class="section-kicker">Case study · Lyra</p>
+        <h1>Music you can revise, not just regenerate.</h1>
+        <p class="cs-lede">Lyra is the music creation platform I founded and am building. It’s live at lyrapro.ai in private early access. This is the problem it takes on, how I approached it, and where it stands today.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer">Try Lyra <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="mailto:chenyewanggg14@gmail.com?subject=Lyra">Email me</a>
+        </div>
+        <dl class="cs-facts">
+          <div>
+            <dt>Role</dt>
+            <dd>Founder, product direction, system design</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Live at <a class="inline-link" href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer">lyrapro.ai</a>, private early access</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Artist-centered interaction, expressive control, creative authorship</dd>
+          </div>
+        </dl>
+        <figure class="cs-figure cs-figure-wide reveal">
+          <img src="../assets/lyra/studio.webp" alt="Lyra Studio showing Chords, Bass, and Drums as editable Regions across 16 bars, with chord voicing and performance controls below" width="1586" height="992" decoding="async" fetchpriority="high">
+          <figcaption>Lyra Studio. Every Track, Region, and chord voicing stays editable after it’s generated.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section cs-section" id="problem">
+      <div class="container cs-split">
+        <header class="cs-label reveal">
+          <p class="section-kicker">01 · Problem</p>
+          <h2>AI music tools hand you a finished file.</h2>
+        </header>
+        <div class="cs-body reveal">
+          <p>Most generative music tools return one opaque result. If a single part is wrong, say the bass is too busy or the second melody should answer the lead, the usual fix is to regenerate everything and lose what was already working.</p>
+          <p>That quietly moves taste from the artist to the tool. As a producer, I wanted the opposite: a system that helps with the parts I can’t do quickly, while every decision I’ve made stays mine.</p>
+          <p>Lyra is for creators who know what they want to feel, even when they don’t know the technical words for it.</p>
+          <blockquote class="cs-quote">Technology should expand authorship, not replace it.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cs-section" id="process">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-kicker">02 · Process</p>
+          <h2>Design every result to be the next starting point.</h2>
+        </header>
+
+        <ol class="cs-steps">
+          <li class="cs-step reveal">
+            <span class="cs-step-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Start from intent, not settings</h3>
+              <p>A prompt, uploaded audio, or MIDI becomes a Lyra Project. Instead of a single audio file, the result is organized into editable Tracks and Regions, such as Chords, Melody, Bass, 808, and Drums.</p>
+            </div>
+          </li>
+          <li class="cs-step reveal">
+            <span class="cs-step-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Make revision targeted</h3>
+              <p>A request like “Make the bass simpler. Keep everything else.” changes one Track and preserves the rest. Edits can also be made by hand in the Piano Roll, note by note, with compare, undo, and redo. Every version stays in the Project’s history.</p>
+            </div>
+          </li>
+          <li class="cs-step reveal">
+            <span class="cs-step-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Give each sound the right few controls</h3>
+              <p>In SoundRack, a description like “give me a dark normal piano sound” becomes a playable instrument. Instead of exposing every synth parameter, Lyra picks a small set of perceptual controls for that sound, like body darkness, hammer presence, and room distance.</p>
+            </div>
+          </li>
+          <li class="cs-step reveal">
+            <span class="cs-step-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Keep sound and mix connected</h3>
+              <p>Patchbay ties each saved instrument to its channel, routing, mix, and render, so a sound stays connected to the Project it belongs to and the final mix can be reproduced.</p>
+            </div>
+          </li>
+          <li class="cs-step reveal">
+            <span class="cs-step-num" aria-hidden="true">05</span>
+            <div>
+              <h3>Test with real music, and show the evidence</h3>
+              <p>I generated and listened through 80+ song demos and 300+ melodic sketches during development, alongside early user discovery with creators. A public progress page separates what’s validated from what’s still being evaluated.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="cs-gallery">
+          <figure class="cs-figure reveal">
+            <img src="../assets/lyra/soundrack.webp" alt="SoundRack editing the Dark Stage Tines instrument, created from the prompt give me a dark normal piano sound, with AI-selected controls for body darkness, hammer presence, and room distance" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption>SoundRack turns a plain-language description into a playable instrument with a few meaningful controls.</figcaption>
+          </figure>
+          <figure class="cs-figure reveal">
+            <img src="../assets/lyra/patchbay.webp" alt="Patchbay mixer for a boom-bap Project, with saved SoundRack instruments routed to their own channels" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption>Patchbay keeps each instrument tied to its channel, route, and mix.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cs-section" id="results">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-kicker">03 · Results</p>
+          <h2>Where Lyra stands today.</h2>
+        </header>
+
+        <div class="cs-stats">
+          <div class="cs-stat reveal">
+            <strong>80+</strong>
+            <span>song demos generated during development and testing</span>
+          </div>
+          <div class="cs-stat reveal">
+            <strong>300+</strong>
+            <span>melodic sketches generated during development and testing</span>
+          </div>
+          <div class="cs-stat reveal">
+            <strong>Live</strong>
+            <span>at lyrapro.ai, with private early access open</span>
+          </div>
+        </div>
+
+        <div class="cs-split cs-results">
+          <div class="cs-body reveal">
+            <h3>What works now</h3>
+            <ul class="cs-list">
+              <li>Multi-track Projects with Chords, Melody, Bass, 808, and Drums, each one editable.</li>
+              <li>Targeted revisions that change one Track and keep the rest, plus note-level editing with undo and redo.</li>
+              <li>SoundRack instruments across subtractive, FM, wavetable, and sampler engines, mixed and rendered through Patchbay.</li>
+              <li>An upload-first arrangement view that edits imported audio without changing the source files.</li>
+            </ul>
+          </div>
+          <div class="cs-body reveal">
+            <h3>What I learned</h3>
+            <p>Editable doesn’t mean everything changes at once. Clear boundaries between structure, sound, and mix are what make a revision trustworthy, because the artist can predict what a change will touch.</p>
+            <h3>What’s next</h3>
+            <p>Musical quality across generations and playback on larger Projects are still being evaluated. Next up are recording and takes, time-stretching, plug-in hosting, and more performance styles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner reveal">
+        <p class="section-kicker">Contact</p>
+        <h2>Want to try Lyra or talk about it?</h2>
+        <p>I’d love to hear from artists, collaborators, and anyone building music tools.</p>
+        <a class="contact-email" href="mailto:chenyewanggg14@gmail.com?subject=Lyra">chenyewanggg14@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="cs-contact-actions">
+          <a class="button button-primary" href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer">Try Lyra <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="../#work">See more work</a>
+        </div>
+        <nav class="social-links" aria-label="Social profiles">
+          <a class="social-primary" href="https://www.linkedin.com/in/chenye-wang-6592b533b/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/chenyehimself" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://instagram.com/chenyewanggg14" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://open.spotify.com/artist/055kxCJczXxxkUEkvU1vrM?si=AC1IBJvwRu-79Txmh1qTiw" target="_blank" rel="noopener noreferrer">Spotify</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Chenye Wang</strong>
+        <span>Music, code, and creative systems.</span>
+        <a class="footer-email" href="mailto:chenyewanggg14@gmail.com">chenyewanggg14@gmail.com</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="../">Home</a>
+        <a href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer">Lyra</a>
+        <a href="https://www.linkedin.com/in/chenye-wang-6592b533b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/chenyehimself" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <p>© <span id="year">2026</span> Chenye Wang</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

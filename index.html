@@ -26,7 +26,17 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/sound-sculpture-hero-1200.webp 1200w, assets/sound-sculpture-hero.webp 1800w" imagesizes="(max-width: 980px) 100vw, 640px" fetchpriority="high">
   <link rel="canonical" href="https://chenyewang.com/">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("js-motion");
+        setTimeout(function () { if (!window.__motionReady) d.classList.remove("js-motion"); }, 2500);
+      }
+    })();
+  </script>
+  <script src="motion.js?v=1" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -154,8 +164,9 @@
               <p class="project-description">My music creation platform, live now at lyrapro.ai. Start with a prompt, uploaded audio, or MIDI, and Lyra turns it into editable tracks you stay in control of.</p>
               <div class="project-actions">
                 <a class="button button-primary" href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer">Try Lyra <span aria-hidden="true">↗</span></a>
-                <a class="button button-secondary" href="mailto:chenyewanggg14@gmail.com?subject=Lyra">Ask about Lyra</a>
+                <a class="button button-secondary" href="lyra/">Read the case study <span aria-hidden="true">→</span></a>
               </div>
+              <p class="project-ask">Questions about Lyra? <a href="mailto:chenyewanggg14@gmail.com?subject=Lyra">Email me</a></p>
             </div>
             <a class="project-shot" href="https://lyrapro.ai" target="_blank" rel="noopener noreferrer" aria-label="Open Lyra at lyrapro.ai">
               <img src="assets/lyra-screenshot.webp" alt="Lyra's homepage: the headline Turn your inspiration into your music next to a multitrack editor with chords, melody, bass, 808, and drum tracks" width="1600" height="1100" loading="lazy" decoding="async">
@@ -177,28 +188,40 @@
           </article>
 
           <article class="project-card project-music reveal">
+            <a class="project-thumb" href="#music" tabindex="-1" aria-hidden="true">
+              <img src="assets/love-whispers-cover.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+            </a>
             <p class="project-category">Composition and production</p>
             <div>
               <h3>Original Music</h3>
-              <p class="project-description">Music exploring mood, rhythm, texture, and electronic sound.</p>
+              <p class="project-description">R&amp;B and hip-hop releases I write, produce, and mix myself, out on Spotify, Apple Music, and NetEase Music.</p>
+              <p class="project-tools"><span>Tools</span> Logic Pro, Ableton Live, Reaper</p>
               <a class="text-link" href="#music">Listen <span aria-hidden="true">↓</span></a>
             </div>
           </article>
 
           <article class="project-card project-silver reveal">
+            <a class="project-thumb" href="https://chenyehimself.github.io/Soundscope/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/soundscope.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
+            </a>
             <p class="project-category">Audio visualization</p>
             <div>
               <h3>SoundScope</h3>
-              <p class="project-description">A visual feedback project exploring how sound can be represented, analyzed, and experienced.</p>
+              <p class="project-description">I built a web app that draws any uploaded track as a live log-scaled spectrum and waveform, with reverb and lo-fi filter controls to reshape it while it plays.</p>
+              <p class="project-tools"><span>Tools</span> p5.js, p5.sound (FFT, reverb, filters), JavaScript</p>
               <a class="text-link" href="https://chenyehimself.github.io/Soundscope/" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
           <article class="project-card project-ink reveal">
+            <a class="project-thumb" href="https://chenyehimself.github.io/RetroLofiPlayer/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/retro-lofi-player.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
+            </a>
             <p class="project-category">Web audio and p5.js</p>
             <div>
               <h3>Retro Lofi Player</h3>
-              <p class="project-description">A browser-based listening interface shaped by retro visual systems and ambient interaction.</p>
+              <p class="project-description">I built a vinyl-style player whose record spin and ripples react to the music’s loudness, with speed, volume, lo-fi filter, and reverb in a fold-away panel.</p>
+              <p class="project-tools"><span>Tools</span> p5.js, p5.sound, HTML, CSS, GitHub Pages</p>
               <a class="text-link" href="https://chenyehimself.github.io/RetroLofiPlayer/" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
             </div>
           </article>
