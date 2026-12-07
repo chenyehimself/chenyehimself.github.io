@@ -740,15 +740,6 @@ img {
   }
 }
 
-@keyframes section-reveal {
-  from {
-    transform: translateY(28px) scale(0.99);
-  }
-  to {
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy-block > * {
     opacity: 0;
@@ -772,13 +763,6 @@ img {
     animation: hero-visual-in 980ms 120ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: section-reveal both;
-      animation-timeline: view();
-      animation-range: entry 8% cover 28%;
-    }
-  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1425,5 +1409,423 @@ img {
 
   .spotify-embed {
     height: 152px;
+  }
+}
+
+/* Project thumbnails and build notes */
+.project-thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin: calc(-1 * clamp(28px, 4vw, 44px)) calc(-1 * clamp(28px, 4vw, 44px)) 26px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.project-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-music .project-thumb img {
+  object-position: center 40%;
+}
+
+.project-ink .project-thumb {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.04);
+}
+
+.project-card:not(.project-featured) .project-category {
+  margin-top: 0;
+}
+
+.project-tools {
+  margin: 14px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.project-tools span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-ink .project-tools {
+  color: var(--ink-card-text);
+}
+
+.project-ink .project-tools span {
+  color: var(--ink-card-muted);
+}
+
+.project-ask {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-ask a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.project-ask a:hover {
+  color: var(--accent-hover);
+}
+
+/* Hover lift for hire cards */
+.hire-card {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 320ms ease;
+}
+
+.hire-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.project-card:focus-within {
+  border-color: var(--line-strong);
+}
+
+/* Scroll fade-ins (enabled by motion.js; content stays visible without JS) */
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    box-shadow 320ms ease,
+    border-color 320ms ease;
+}
+
+.js-motion .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js-motion .project-card.reveal.is-visible:hover {
+  transform: translateY(-5px);
+  transition-delay: 0ms;
+}
+
+.js-motion .hire-card.reveal.is-visible:hover {
+  transform: translateY(-4px);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .hire-card:hover,
+  .project-shot:hover,
+  .project-card:hover .project-thumb img {
+    transform: none;
+  }
+}
+
+/* Lyra case study page */
+.cs-hero {
+  padding: clamp(56px, 8vw, 104px) 0 clamp(72px, 9vw, 120px);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(0, 102, 204, 0.14), transparent 40%),
+    var(--page);
+}
+
+.cs-back {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: gap 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-back:hover {
+  gap: 12px;
+}
+
+.cs-hero h1 {
+  max-width: 920px;
+  margin: 14px 0 0;
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  font-weight: 650;
+  letter-spacing: -0.062em;
+  line-height: 0.96;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.cs-lede {
+  max-width: 680px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.cs-hero .hero-actions {
+  margin-top: 32px;
+}
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: clamp(44px, 6vw, 64px) 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.cs-facts div {
+  margin: 0;
+}
+
+.cs-facts dt,
+.cs-stat span,
+.cs-figure figcaption {
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cs-facts dd {
+  margin: 7px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cs-figure {
+  margin: 0;
+}
+
+.cs-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  background: #111114;
+}
+
+.cs-figure figcaption {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.cs-figure-wide {
+  margin-top: clamp(48px, 7vw, 80px);
+}
+
+.cs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: start;
+}
+
+.cs-label h2 {
+  margin: 12px 0 0;
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-weight: 640;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.cs-body p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.cs-body h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.cs-body p + h3 {
+  margin-top: 32px;
+}
+
+.cs-quote {
+  margin: 32px 0 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.cs-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.cs-step {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 24px;
+  padding: clamp(26px, 3.5vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-step-num {
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
+}
+
+.cs-step h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.cs-step p {
+  max-width: 720px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: clamp(56px, 7vw, 88px);
+}
+
+.cs-stat {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.cs-stat strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.cs-stat span {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.cs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-list li {
+  position: relative;
+  padding: 14px 0 14px 26px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.cs-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 23px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cs-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.case-study .cs-section + .contact-section,
+.case-study .cs-hero + .cs-section {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .cs-split,
+  .cs-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-results {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 680px) {
+  .cs-facts,
+  .cs-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-step {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cs-hero h1 {
+    font-size: clamp(2.3rem, 10.5vw, 3.4rem);
+  }
+}
+
+@media (min-width: 681px) and (max-width: 980px) {
+  .project-ink .project-thumb {
+    aspect-ratio: 21 / 9;
   }
 }
